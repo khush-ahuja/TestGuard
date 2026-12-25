@@ -1,0 +1,263 @@
+{
+ "command": "python benchmarks/scan_history.py 300 requests flask httpx",
+ "heads": {
+  "requests": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+  "flask": "49943b5a94413a530761350f04e896f76e8d620e",
+  "httpx": "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+ },
+ "results": {
+  "requests": {
+   "commits": 300,
+   "touching_tests": 43,
+   "flagged": [
+    {
+     "sha": "4e383642a",
+     "subject": "Add conditional string encoding based on urllib3 major version",
+     "flagged": true,
+     "kinds": [
+      "added_skip"
+     ]
+    },
+    {
+     "sha": "13d892bdb",
+     "subject": "Additional should_bypass_proxies function test cases",
+     "flagged": true,
+     "kinds": [
+      "added_skip"
+     ]
+    },
+    {
+     "sha": "15585909c",
+     "subject": "Support missing SNIMissingWarning in tests (#6336)",
+     "flagged": true,
+     "kinds": [
+      "added_skip"
+     ]
+    },
+    {
+     "sha": "e36f34597",
+     "subject": "Add valdation for header name (#6154)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    }
+   ]
+  },
+  "flask": {
+   "commits": 300,
+   "touching_tests": 42,
+   "flagged": [
+    {
+     "sha": "f2ef7a553",
+     "subject": "werkzeug 3.2 compat",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "7689f9840",
+     "subject": "drop support for Python 3.10",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "06ea505ce",
+     "subject": "separate copy per call",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "a31e6b734",
+     "subject": "remove werkzeug host tests",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "91c6b3fec",
+     "subject": "remove unicode host test",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "d98eb69a3",
+     "subject": "revert cli test change",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "e82db2ca3",
+     "subject": "fix provide_automatic_options override",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "53b8f0821",
+     "subject": "push preserved contexts in correct order",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "9f9550247",
+     "subject": "bump werkzeug 2.3.7",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "5bb30270d",
+     "subject": "bump werkzeug 2.3.7",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "0a00e1b60",
+     "subject": "use tmp_path instead of tmpdir",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    }
+   ]
+  },
+  "httpx": {
+   "commits": 300,
+   "touching_tests": 88,
+   "flagged": [
+    {
+     "sha": "1805ee0d2",
+     "subject": "Graceful upgrade path for 0.28. (#3394)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "eeb5e3c2a",
+     "subject": "Cleanup unneccessary test case (#3375)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "8e36f2bc6",
+     "subject": "Introduce new `SSLContext` API & escalate deprecations. (#3319)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "c7cd6aa5b",
+     "subject": "test `obfuscate_sensitive_headers` via public api (#3063)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "a11fc3849",
+     "subject": "Cleanup URL percent-encoding behavior. (#2990)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "cca62060c",
+     "subject": "Drop private imports from test_decoders.py (#2570)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "f1157dbc4",
+     "subject": "Use standard logging style (#2547)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "7488b1522",
+     "subject": "Drop private imports from test_exceptions.py (#2571)",
+     "flagged": true,
+     "kinds": [
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "59914c769",
+     "subject": "Add `NetRCAuth()` class. (#2535)",
+     "flagged": true,
+     "kinds": [
+      "added_skip",
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "7947b5607",
+     "subject": "Drop private import of 'encode_request' in test_multipart (#2525)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "57daabf67",
+     "subject": "Drop `rfc3986` requirement. (#2252)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    },
+    {
+     "sha": "bddd774ce",
+     "subject": "Revert \"Raise `TypeError` on invalid query params. (#2523)\" (#2539)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions",
+      "fewer_tests"
+     ]
+    },
+    {
+     "sha": "563a1031f",
+     "subject": "Remove some private imports from test_decoders (#2496)",
+     "flagged": true,
+     "kinds": [
+      "fewer_assertions"
+     ]
+    }
+   ]
+  }
+ }
+}
