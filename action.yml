@@ -1,0 +1,25 @@
+name: TestGuard
+description: Fail the build when a change deletes, skips or weakens tests
+branding:
+  icon: shield
+  color: green
+inputs:
+  base:
+    description: Base ref to diff against
+    default: origin/main
+  head:
+    description: Head ref
+    default: HEAD
+  args:
+    description: Extra arguments for testguard (e.g. --max-assert-drop 1)
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - shell: bash
+      run: testguard --base "${{ inputs.base }}" --head "${{ inputs.head }}" ${{ inputs.args }}
