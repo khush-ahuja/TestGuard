@@ -73,13 +73,31 @@ jobs:
   testguard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: khush-ahuja/TestGuard@v0.1.0
+      - uses: khush-ahuja/TestGuard@v0.2.0
         with:
           base: origin/${{ github.base_ref }}
 ```
+
+### When an AI agent writes the commits
+
+`testguard: allow` lives in the commit message, so an agent that weakens a test can also write its own permission slip. Turn the trailer off and let a person approve with a label instead:
+
+```yaml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+# ...
+      - uses: khush-ahuja/TestGuard@v0.2.0
+        with:
+          base: origin/${{ github.base_ref }}
+          allow-trailer: false
+          args: ${{ contains(github.event.pull_request.labels.*.name, 'weaker-tests-ok') && '--allow' || '' }}
+```
+
+This is only as strong as the label: give the agent a token that can't add labels. The same goes for this workflow file, so protect `.github/` with a CODEOWNERS review.
 
 ### Command line
 
@@ -96,7 +114,10 @@ git diff main | testguard --diff -      # or pipe any unified diff
 | `--glob PATTERN` | | extra test-file pattern (repeatable) |
 | `--max-assert-drop N` | `0` | allowed net loss of assertions per file |
 | `--allow` | | report, never fail |
+| `--no-trailer` | | ignore `testguard: allow` in commit messages |
 | `--report FILE` | | also write the markdown report to a file |
+
+Exit codes: 0 fine or allowed, 1 tests got weaker, 2 the check could not run (bad ref, shallow clone).
 
 Test files are recognised by name: `test_*.py`, `*_test.py`, anything under `tests/` or `test/`, `*.test.ts`/`*.spec.ts` (and `.js`, `.jsx`, `.tsx`), `*_test.go`, `*Test.java`. Patterns cover pytest, unittest, Jest/Vitest/Mocha, Go and JUnit.
 
@@ -113,7 +134,7 @@ print(report.ok, report.to_markdown())
 
 ```bash
 pip install -e ".[dev]"
-pytest          # 24 tests, including end-to-end runs against a real git repo
+pytest          # 28 tests, including end-to-end runs against a real git repo
 ruff check .
 ```
 
