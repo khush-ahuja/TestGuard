@@ -1,4 +1,7 @@
-"""Command line: `testguard --base origin/main` (or pipe a diff in with `--diff -`)."""
+"""Command line: `testguard --base origin/main` (or pipe a diff in with `--diff -`).
+
+Exit codes: 0 fine or allowed, 1 tests got weaker, 2 the check could not run.
+"""
 from __future__ import annotations
 
 import argparse
@@ -11,11 +14,19 @@ from .core import DEFAULT_TEST_GLOBS, analyze_diff
 ALLOW_TRAILER = "testguard: allow"
 
 
+class CheckError(Exception):
+    """The check could not run, which must not look like a verdict about the tests."""
+
+
 def git_diff(base: str, head: str) -> str:
-    return subprocess.run(
-        ["git", "diff", "--no-color", "-U0", f"{base}...{head}"],
-        check=True, capture_output=True, text=True,
-    ).stdout
+    for ref in (base, head):
+        if ref.startswith("-"):  # git would read it as an option, e.g. --output=file
+            raise CheckError(f"not a git ref: {ref!r}")
+    out = subprocess.run(["git", "diff", "--no-color", "-U0", f"{base}...{head}"], capture_output=True, text=True)
+    if out.returncode:
+        hint = " (in GitHub Actions, check out with fetch-depth: 0)" if os.getenv("GITHUB_ACTIONS") else ""
+        raise CheckError(f"git diff {base}...{head} failed{hint}: {out.stderr.strip()}")
+    return out.stdout
 
 
 def commit_messages(base: str, head: str) -> str:
@@ -34,9 +45,18 @@ def main(argv=None) -> int:
     ap.add_argument("--max-assert-drop", type=int, default=0,
                     help="allowed net loss of assertions per file (default 0)")
     ap.add_argument("--allow", action="store_true", help="report but never fail")
+    ap.add_argument("--no-trailer", action="store_true",
+                    help=f"ignore '{ALLOW_TRAILER}' in commit messages, which the author of the change controls")
     ap.add_argument("--report", help="also write the markdown report to this path")
     a = ap.parse_args(argv)
+    try:
+        return _check(a)
+    except (CheckError, OSError) as e:
+        print(f"testguard: error: {e}", file=sys.stderr)
+        return 2
 
+
+def _check(a) -> int:
     if a.diff:
         if a.diff == "-":
             text = sys.stdin.read()
@@ -60,7 +80,7 @@ def main(argv=None) -> int:
         with open(summary, "a", encoding="utf-8") as fh:
             fh.write(md + "\n")
 
-    allowed = a.allow or ALLOW_TRAILER in messages.lower()
+    allowed = a.allow or (not a.no_trailer and ALLOW_TRAILER in messages.lower())
     if not report.ok and allowed:
         print("\nAllowed: findings reported, not failing.")
         return 0

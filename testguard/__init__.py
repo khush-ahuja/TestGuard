@@ -3,4 +3,4 @@
 from .core import Finding, Report, analyze_diff, parse_diff
 
 __all__ = ["Finding", "Report", "analyze_diff", "parse_diff"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
